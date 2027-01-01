@@ -13,10 +13,6 @@
 # * Docs and more: https://upptime.js.org
 # * More by Anand Chowdhary: https://anandchowdhary.com
 
-#
-# HARDENED: actions pinned to commit SHAs, least-privilege permissions, job timeouts.
-# Automatic template updates are disabled so these changes are not overwritten.
-# Re-apply hardening after running Update Template CI manually.
 
 name: Update Template CI
 on:
