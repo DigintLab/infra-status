@@ -43,11 +43,13 @@ jobs:
         with:
           client-id: ${{ vars.GH_APP_ID }}
           private-key: ${{ env.GH_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
       - name: Clear GitHub App private key
         if: ${{ always() }}
         shell: bash
         run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
-      - name: Checkout
+      - name: Checkout # zizmor: ignore[artipacked] upptime pushes with the persisted credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.head_ref || github.ref_name }}
