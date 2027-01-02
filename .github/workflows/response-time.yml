@@ -31,24 +31,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      id-token: write # GitHub App token via OIDC workload federation
       contents: write
       issues: write
-    env:
-      GH_APP_PRIVATE_KEY: ${{ secrets.GH_APP_PRIVATE_KEY }}
     steps:
       - name: Create GitHub App token
         id: app_token
-        if: ${{ vars.GH_APP_ID != '' && env.GH_APP_PRIVATE_KEY != '' }}
+        if: ${{ vars.GH_APP_ID != '' }}
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.GH_APP_ID }}
-          private-key: ${{ env.GH_APP_PRIVATE_KEY }}
           permission-contents: write
           permission-issues: write
-      - name: Clear GitHub App private key
-        if: ${{ always() }}
-        shell: bash
-        run: echo "GH_APP_PRIVATE_KEY=" >> "$GITHUB_ENV"
       - name: Checkout # zizmor: ignore[artipacked] upptime pushes with the persisted credentials
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
